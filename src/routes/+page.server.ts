@@ -10,12 +10,9 @@ import { listPosts } from '$lib/api/client';
 import { postResponseToPost } from '$lib/adapters/post';
 import type { Post } from '$lib/types/frontend';
 
-export const load: PageServerLoad = async (event?) => {
-  const fetchFn = event?.fetch;
+export const load: PageServerLoad = async (event) => {
   try {
-    const response = fetchFn
-      ? await listPosts({ limit: 50 }, fetchFn)
-      : await listPosts({ limit: 50 });
+    const response = await listPosts({ limit: 50 }, event.fetch);
 
     // Transform each PostResponse to Post
     const posts: Post[] = response.posts.map((pr) => postResponseToPost(pr));

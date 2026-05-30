@@ -12,13 +12,12 @@ import { postResponseToPost } from '$lib/adapters/post';
 import { renderMarkdown } from '$lib/utils/markdown';
 
 export const load: PageServerLoad = async (event) => {
-  const { params } = event;
-  const fetchFn = event?.fetch;
+  const { params, fetch: fetchFn } = event;
   try {
     // Fetch post metadata and content in parallel
     const [postResponse, markdown] = await Promise.all([
-      fetchFn ? getPost(params.slug, fetchFn) : getPost(params.slug),
-      fetchFn ? getPostContent(params.slug, fetchFn) : getPostContent(params.slug)
+      getPost(params.slug, fetchFn),
+      getPostContent(params.slug, fetchFn)
     ]);
 
     // Transform to frontend format (with markdown for readTime)
