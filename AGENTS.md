@@ -122,6 +122,24 @@ The project uses four specialized agents located in `.claude/agents/`:
 
 ---
 
+### Phase 3.5: Commit (Executor Agent, after green phase)
+
+**When:** Immediately after the executor confirms all tests pass
+
+**Process:**
+1. Stage only production code and test files changed in this spec (`src/`, `tests/`, `drizzle/migrations/`)
+2. Do NOT stage spec files (`specifications/`) — they accumulate across phases and should be committed separately
+3. Write a single commit message: `"Implement <spec-name> (#XX)"` — one line, no body needed
+4. Confirm commit hash in output
+
+**Rules:**
+- One commit per completed spec phase (green phase = commit)
+- Never batch multiple spec implementations into one commit
+- If the executor touches files outside the spec's scope, flag them rather than staging blindly
+- The auditor runs AFTER the commit; a FAIL verdict means a follow-up fix commit, not amending
+
+---
+
 ### Phase 4: Audit (Auditor Agent)
 
 **When:** After executor confirms green phase
@@ -171,11 +189,13 @@ The project uses four specialized agents located in `.claude/agents/`:
 - Use generic summaries instead of audit.md
 - Commit untested code
 - Modify tests to make them pass (fix code instead)
+- Batch multiple spec completions into one commit
 
 ### ✅ ALWAYS:
-- Follow the order: Architect → Test-Writer → Executor → Auditor
+- Follow the order: Architect → Test-Writer → Executor → **Commit** → Auditor
 - Write tests first (red phase)
 - Make tests pass with minimum code (green phase)
+- Commit immediately after green phase, before audit
 - Validate with audit (audit phase)
 - Reference contract items in tests and code
 - Use test database for integration tests
@@ -190,6 +210,7 @@ The project uses four specialized agents located in `.claude/agents/`:
 | Architecture | architect | `specifications/XX_name/{intent,roadmap,contract,tasks}.md` |
 | Red Phase | test-writer | `tests/{unit,integration,e2e}/**/*.test.ts` |
 | Green Phase | executor | `src/**/*.ts`, `src/**/*.svelte` |
+| **Commit** | executor | git commit `"Implement <spec-name> (#XX)"` |
 | Validation | auditor | `specifications/XX_name/audit.md` |
 
 ---
@@ -213,6 +234,7 @@ User: "Add user authentication"
    → Implements src/lib/auth.ts
    → Implements src/hooks.server.ts
    → Runs tests: "15 tests passing, 0 failing ✅"
+   → Commits: "Implement authentication (#04)"
 
 4. Claude invokes auditor agent
    → Checks all contract items
