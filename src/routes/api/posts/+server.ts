@@ -34,6 +34,7 @@ export const GET: RequestHandler = async ({ url }) => {
   });
 
   if (!result.success) {
+    console.error('[GET /api/posts] DB error:', result.error, result.details);
     return json(
       { error: result.error, details: result.details },
       { status: 500 }
