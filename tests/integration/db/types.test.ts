@@ -38,6 +38,7 @@ describe('Type Safety', () => {
         description: 'A test post',
         s3Key: 'posts/test.md',
         published: false,
+        pinned: false,
         createdAt: new Date(),
         updatedAt: new Date()
       };
@@ -139,6 +140,7 @@ describe('Type Safety', () => {
         description: null,
         s3Key: 'posts/no-desc.md',
         published: false,
+        pinned: false,
         createdAt: new Date(),
         updatedAt: new Date()
       };

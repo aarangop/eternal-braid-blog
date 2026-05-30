@@ -1,0 +1,25 @@
+:root {
+  --eb-bg:        oklch(92% 0.02 85);
+  --eb-bg-sunk:   oklch(89% 0.022 80);
+  --eb-ink:       oklch(26% 0.025 55);
+  --eb-ink-soft:  oklch(44% 0.025 55);
+  --eb-ink-faint: oklch(60% 0.02 55);
+  --eb-rule:      oklch(80% 0.02 65);
+  --eb-primary:   oklch(46% 0.07 115);
+  --eb-accent:    oklch(52% 0.13 45);
+  --eb-mark:      oklch(48% 0.09 60);
+  --eb-thumb-on:  oklch(52% 0.13 45);
+}
+
+[data-theme="dark"] {
+  --eb-bg:        oklch(19% 0.018 50);
+  --eb-bg-sunk:   oklch(23% 0.018 50);
+  --eb-ink:       oklch(90% 0.018 80);
+  --eb-ink-soft:  oklch(70% 0.018 70);
+  --eb-ink-faint: oklch(52% 0.015 60);
+  --eb-rule:      oklch(30% 0.016 55);
+  --eb-primary:   oklch(72% 0.08 115);
+  --eb-accent:    oklch(74% 0.11 50);
+  --eb-mark:      oklch(72% 0.09 55);
+  --eb-thumb-on:  oklch(74% 0.11 50);
+}

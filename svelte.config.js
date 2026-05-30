@@ -3,7 +3,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-  preprocess: vitePreprocess(),
+  // Skip CSS preprocessing in test environments (PostCSS fails in jsdom)
+  preprocess: process.env.VITEST ? [] : [vitePreprocess()],
   kit: {
     adapter: adapter()
   }

@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --eb-bg:        oklch(96% 0.012 92);
+  --eb-bg-sunk:   oklch(93% 0.014 92);
+  --eb-ink:       oklch(22% 0.015 75);
+  --eb-ink-soft:  oklch(40% 0.018 75);
+  --eb-ink-faint: oklch(60% 0.015 75);
+  --eb-rule:      oklch(85% 0.012 90);
+  --eb-primary:   oklch(42% 0.06 145);
+  --eb-accent:    oklch(60% 0.13 70);
+  --eb-mark:      oklch(50% 0.06 130);
+  --eb-thumb-on:  oklch(48% 0.08 145);
+}
+
+[data-theme="dark"] {
+  --eb-bg:        oklch(20% 0.01 80);
+  --eb-bg-sunk:   oklch(24% 0.01 80);
+  --eb-ink:       oklch(89% 0.014 92);
+  --eb-ink-soft:  oklch(70% 0.012 92);
+  --eb-ink-faint: oklch(52% 0.01 92);
+  --eb-rule:      oklch(32% 0.012 90);
+  --eb-primary:   oklch(72% 0.08 150);
+  --eb-accent:    oklch(78% 0.11 75);
+  --eb-mark:      oklch(70% 0.06 140);
+  --eb-thumb-on:  oklch(76% 0.09 150);
+}

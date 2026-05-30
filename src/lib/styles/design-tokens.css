@@ -1,0 +1,243 @@
+/* Eternal Braid — shared design tokens & base typography
+   ------------------------------------------------------------
+   Three palette themes, each with light + dark variants:
+     [data-palette="moss"]      Moss & Amber       — primary
+     [data-palette="paper"]     Paper & Chestnut
+     [data-palette="aged"]      Aged Olive & Sienna
+   Combined with:
+     [data-theme="light" | "dark"]
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+/* ── PALETTE: MOSS & AMBER (default) ───────────────────────── */
+.eb[data-palette='moss'][data-theme='light'] {
+  --eb-bg: oklch(96% 0.012 92); /* warm paper       */
+  --eb-bg-sunk: oklch(93% 0.014 92);
+  --eb-ink: oklch(22% 0.015 75); /* warm near-black  */
+  --eb-ink-soft: oklch(40% 0.018 75);
+  --eb-ink-faint: oklch(60% 0.015 75);
+  --eb-rule: oklch(85% 0.012 90);
+  --eb-primary: oklch(42% 0.06 145); /* deep moss        */
+  --eb-accent: oklch(60% 0.13 70); /* amber            */
+  --eb-mark: oklch(50% 0.06 130); /* braid mark tint  */
+  --eb-thumb-on: oklch(48% 0.08 145);
+}
+.eb[data-palette='moss'][data-theme='dark'] {
+  --eb-bg: oklch(20% 0.01 80);
+  --eb-bg-sunk: oklch(24% 0.01 80);
+  --eb-ink: oklch(89% 0.014 92);
+  --eb-ink-soft: oklch(70% 0.012 92);
+  --eb-ink-faint: oklch(52% 0.01 92);
+  --eb-rule: oklch(32% 0.012 90);
+  --eb-primary: oklch(72% 0.08 150);
+  --eb-accent: oklch(78% 0.11 75);
+  --eb-mark: oklch(70% 0.06 140);
+  --eb-thumb-on: oklch(76% 0.09 150);
+}
+
+/* ── PALETTE: PAPER & CHESTNUT ─────────────────────────────── */
+.eb[data-palette='paper'][data-theme='light'] {
+  --eb-bg: oklch(97% 0.008 80);
+  --eb-bg-sunk: oklch(94% 0.01 80);
+  --eb-ink: oklch(23% 0.018 60);
+  --eb-ink-soft: oklch(42% 0.02 60);
+  --eb-ink-faint: oklch(62% 0.015 60);
+  --eb-rule: oklch(86% 0.012 70);
+  --eb-primary: oklch(36% 0.07 150); /* forest           */
+  --eb-accent: oklch(45% 0.1 50); /* chestnut         */
+  --eb-mark: oklch(45% 0.08 50);
+  --eb-thumb-on: oklch(45% 0.1 50);
+}
+.eb[data-palette='paper'][data-theme='dark'] {
+  --eb-bg: oklch(18% 0.012 50);
+  --eb-bg-sunk: oklch(22% 0.012 50);
+  --eb-ink: oklch(90% 0.012 80);
+  --eb-ink-soft: oklch(70% 0.012 70);
+  --eb-ink-faint: oklch(52% 0.012 70);
+  --eb-rule: oklch(30% 0.014 60);
+  --eb-primary: oklch(74% 0.08 150);
+  --eb-accent: oklch(72% 0.1 50);
+  --eb-mark: oklch(72% 0.09 55);
+  --eb-thumb-on: oklch(72% 0.1 50);
+}
+
+/* ── PALETTE: AGED OLIVE & SIENNA ──────────────────────────── */
+.eb[data-palette='aged'][data-theme='light'] {
+  --eb-bg: oklch(92% 0.02 85); /* aged paper       */
+  --eb-bg-sunk: oklch(89% 0.022 80);
+  --eb-ink: oklch(26% 0.025 55); /* sepia ink        */
+  --eb-ink-soft: oklch(44% 0.025 55);
+  --eb-ink-faint: oklch(60% 0.02 55);
+  --eb-rule: oklch(80% 0.02 65);
+  --eb-primary: oklch(46% 0.07 115); /* deep olive       */
+  --eb-accent: oklch(52% 0.13 45); /* burnt sienna     */
+  --eb-mark: oklch(48% 0.09 60);
+  --eb-thumb-on: oklch(52% 0.13 45);
+}
+.eb[data-palette='aged'][data-theme='dark'] {
+  --eb-bg: oklch(19% 0.018 50);
+  --eb-bg-sunk: oklch(23% 0.018 50);
+  --eb-ink: oklch(90% 0.018 80);
+  --eb-ink-soft: oklch(70% 0.018 70);
+  --eb-ink-faint: oklch(52% 0.015 60);
+  --eb-rule: oklch(30% 0.016 55);
+  --eb-primary: oklch(72% 0.08 115);
+  --eb-accent: oklch(74% 0.11 50);
+  --eb-mark: oklch(72% 0.09 55);
+  --eb-thumb-on: oklch(74% 0.11 50);
+}
+
+/* ── Base typography & resets for an .eb root ──────────────── */
+.eb {
+  background: var(--eb-bg);
+  color: var(--eb-ink);
+  font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.62;
+  font-feature-settings: 'kern', 'liga', 'onum';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.eb * {
+  box-sizing: border-box;
+}
+.eb a {
+  color: inherit;
+  text-decoration: none;
+}
+.eb .mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-feature-settings: 'tnum';
+}
+
+/* small-caps eyebrow */
+.eb .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--eb-ink-faint);
+}
+
+/* common link hover (warm underline) */
+.eb .lnk {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    background-size 0.35s ease,
+    color 0.2s ease;
+  cursor: pointer;
+}
+.eb .lnk:hover {
+  background-size: 100% 1px;
+  color: var(--eb-primary);
+}
+
+/* drop cap */
+.eb .dropcap::first-letter {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  float: left;
+  font-size: 4.2em;
+  line-height: 0.86;
+  padding: 0.08em 0.08em 0 0;
+  color: var(--eb-primary);
+  font-feature-settings: 'lnum';
+}
+
+/* selection */
+.eb ::selection {
+  background: var(--eb-accent);
+  color: var(--eb-bg);
+}
+
+/* Buttons used by the theme/palette toggles */
+.eb .icon-btn {
+  appearance: none;
+  border: 1px solid var(--eb-rule);
+  background: transparent;
+  color: var(--eb-ink-soft);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+  font-family: inherit;
+}
+.eb .icon-btn:hover {
+  color: var(--eb-primary);
+  border-color: var(--eb-primary);
+}
+
+/* thumbs button — square, no chrome, fills on press */
+.eb .thumb {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--eb-rule);
+  border-radius: 999px;
+  color: var(--eb-ink-soft);
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1),
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+  font: inherit;
+}
+.eb .thumb:hover {
+  color: var(--eb-primary);
+  border-color: var(--eb-primary);
+}
+.eb .thumb:active {
+  transform: scale(0.92);
+}
+.eb .thumb[data-on='true'] {
+  color: var(--eb-bg);
+  background: var(--eb-thumb-on);
+  border-color: var(--eb-thumb-on);
+}
+
+/* hide scrollbars inside artboards (the canvas already does this for cards) */
+.eb {
+  scrollbar-width: none;
+}
+.eb::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Responsive utilities ──────────────────────────────────── */
+/* Mobile breakpoint adjustments */
+@media (max-width: 768px) {
+  .eb {
+    font-size: 18px;
+  }
+
+  /* Ensure proper touch targets on mobile */
+  .eb .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .eb .thumb {
+    width: 64px;
+    height: 64px;
+  }
+}

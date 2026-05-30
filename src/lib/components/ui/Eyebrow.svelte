@@ -1,0 +1,3 @@
+<div class="eyebrow">
+	<slot />
+</div>

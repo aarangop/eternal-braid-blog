@@ -12,6 +12,7 @@ export const createPostSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().max(500).optional(),
   published: z.boolean().default(false),
+  pinned: z.boolean().default(false),
   tags: z.array(z.string().min(1).max(50)).default([])
 });
 
@@ -22,6 +23,7 @@ export const updatePostSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().max(500).optional(),
   published: z.boolean(),
+  pinned: z.boolean(),
   tags: z.array(z.string().min(1).max(50))
 });
 
@@ -32,6 +34,7 @@ export const patchPostSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   description: z.string().max(500).optional(),
   published: z.boolean().optional(),
+  pinned: z.boolean().optional(),
   tags: z.array(z.string().min(1).max(50)).optional()
 }).refine(data => Object.keys(data).length > 0, {
   message: 'At least one field must be provided for update'
@@ -41,10 +44,10 @@ export const patchPostSchema = z.object({
  * Schema for query parameters on GET /api/posts
  */
 export const listPostsQuerySchema = z.object({
-  published: z.enum(['true', 'false']).optional(),
-  tag: z.string().optional(),
-  limit: z.coerce.number().int().positive().max(100).default(20),
-  offset: z.coerce.number().int().nonnegative().default(0)
+  published: z.enum(['true', 'false']).optional().nullable(),
+  tag: z.string().optional().nullable(),
+  limit: z.string().optional().nullable().transform(val => val ? parseInt(val, 10) : 20).pipe(z.number().int().positive().max(100)),
+  offset: z.string().optional().nullable().transform(val => val ? parseInt(val, 10) : 0).pipe(z.number().int().nonnegative())
 });
 
 // ============================================================================
@@ -61,6 +64,7 @@ export const postResponseSchema = z.object({
   description: z.string().nullable(),
   s3Key: z.string(),
   published: z.boolean(),
+  pinned: z.boolean(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
   stats: z.object({

@@ -126,28 +126,61 @@ tests/
 
 ## Specification-Driven Development (SDD)
 
-This project follows a strict SDD workflow with specialized agents. See `.claude/agents/` for agent definitions.
+**CRITICAL:** This project follows a strict SDD workflow. See [AGENTS.md](AGENTS.md) for complete workflow rules.
 
-### Workflow
+### Agent-Based Workflow
 
-1. **Architect** writes specifications in `specifications/XX_feature_name/`:
-   - `intent.md` — what and why (plain language)
-   - `roadmap.md` — ordered sub-steps
-   - `contract.md` — technical spec (schemas, endpoints, types, test cases)
-   - `tasks.md` — TDD checklist
+All development MUST follow this sequence:
 
-2. **Test Writer** writes failing tests based on `contract.md`
+1. **architect** agent → Writes specifications in `specifications/XX_feature_name/`
+   - `intent.md` — what and why (plain language, <300 words)
+   - `roadmap.md` — ordered sub-steps with completion criteria
+   - `contract.md` — technical spec (schemas, endpoints, types, **test specifications**)
+   - `tasks.md` — TDD checklist in strict order
 
-3. **Executor** implements code to make tests pass
+2. **test-writer** agent → Writes **failing tests** based on contract.md
+   - Tests in `tests/{unit,integration,e2e}/`
+   - Must confirm red phase: "X tests written, X failing"
+   - **NO production code written yet**
 
-4. **Auditor** validates implementation against contract
+3. **executor** agent → Implements code to make tests **pass**
+   - Production code in `src/`
+   - Follow tasks.md order strictly
+   - Must confirm green phase: "X tests passing, 0 failing"
 
-### Rules
+4. **auditor** agent → Validates implementation against contract
+   - Writes `specifications/XX_name/audit.md`
+   - Verdict: PASS | PASS WITH NOTES | FAIL
+   - **NOT** a generic summary file
 
-- **Never modify frozen specs** — create a new spec that amends the old one
-- **Every contract item must have tests** — no exceptions
-- **Follow TDD strictly**: Red (write test) → Green (implement) → Refactor
-- Specs live in `specifications/`, never in `src/`
+### Enforcement Rules
+
+**❌ NEVER:**
+- Write production code without tests first (violates TDD red phase)
+- Skip the test-writer agent phase
+- Create summary files instead of audit.md (e.g., `API_IMPLEMENTATION_SUMMARY.md`)
+- Modify frozen specs (create amendment specs instead)
+- Write tests after production code
+
+**✅ ALWAYS:**
+- Invoke agents in sequence: architect → test-writer → executor → auditor
+- Write tests first (red phase), then implementation (green phase)
+- Use audit.md for validation, not summary documents
+- Reference contract items in test comments
+- Follow tasks.md checkbox order
+- Use test database for integration tests
+- Mock external dependencies (S3, external APIs) in unit tests
+
+### Quick Reference
+
+| Need to... | Use Agent | Output Location |
+|-----------|-----------|----------------|
+| Plan a feature | architect | `specifications/XX_name/*.md` |
+| Write tests | test-writer | `tests/**/*.test.ts` |
+| Implement code | executor | `src/**/*` |
+| Validate work | auditor | `specifications/XX_name/audit.md` |
+
+**See [AGENTS.md](AGENTS.md) for detailed workflow, rules, and examples.**
 
 ## Code Conventions
 

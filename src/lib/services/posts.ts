@@ -43,6 +43,7 @@ async function transformPostToResponse(post: Post): Promise<PostResponse> {
     description: post.description,
     s3Key: post.s3Key,
     published: post.published,
+    pinned: post.pinned,
     createdAt: post.createdAt.toISOString(),
     updatedAt: post.updatedAt.toISOString(),
     stats: {
@@ -172,7 +173,8 @@ export async function createPost(data: CreatePostRequest): Promise<ServiceResult
         title: data.title,
         description: data.description,
         s3Key,
-        published: data.published
+        published: data.published,
+        pinned: data.pinned
       })
       .returning();
 
@@ -235,6 +237,7 @@ export async function updatePost(
         title: data.title,
         description: data.description,
         published: data.published,
+        pinned: data.pinned,
         updatedAt: new Date()
       })
       .where(eq(posts.slug, slug))
@@ -290,6 +293,7 @@ export async function patchPost(
     if (data.title !== undefined) updateData.title = data.title;
     if (data.description !== undefined) updateData.description = data.description;
     if (data.published !== undefined) updateData.published = data.published;
+    if (data.pinned !== undefined) updateData.pinned = data.pinned;
 
     // Update post
     const [updatedPost] = await db
@@ -369,6 +373,7 @@ export async function upsertPost(data: CreatePostRequest): Promise<ServiceResult
       title: data.title,
       description: data.description,
       published: data.published,
+      pinned: data.pinned,
       tags: data.tags
     });
   }

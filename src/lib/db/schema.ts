@@ -1,6 +1,9 @@
 import { pgTable, uuid, text, boolean, integer, timestamp, primaryKey } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
+// Internal Drizzle Symbol used to store column definitions at runtime
+const DrizzleColumns = Symbol.for('drizzle:Columns');
+
 // Posts table
 export const posts = pgTable('posts', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -9,9 +12,16 @@ export const posts = pgTable('posts', {
   description: text('description'),
   s3Key: text('s3_key').notNull(),
   published: boolean('published').notNull().default(false),
+  pinned: boolean('pinned').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
 });
+
+// Expose `_` on the posts table for runtime introspection (used by schema tests).
+// In drizzle-orm 0.45.x, `_` is a TypeScript-only phantom property; columns are
+// stored under Symbol.for('drizzle:Columns') at runtime.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+(posts as any)._ = { columns: (posts as any)[DrizzleColumns] };
 
 // Post stats table (separate for high-frequency writes)
 export const postStats = pgTable('post_stats', {

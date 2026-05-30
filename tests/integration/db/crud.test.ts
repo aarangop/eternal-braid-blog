@@ -201,9 +201,9 @@ describe('CRUD Operations', () => {
       const [post] = await db
         .insert(posts)
         .values({
-          slug: 'tagged-post',
-          title: 'Tagged Post',
-          s3Key: 'posts/tagged-post.md'
+          slug: 'crud-tagged-post',
+          title: 'CRUD Tagged Post',
+          s3Key: 'posts/crud-tagged-post.md'
         })
         .returning();
 
