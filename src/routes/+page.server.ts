@@ -6,36 +6,25 @@
  */
 
 import type { PageServerLoad } from './$types';
-import { listPosts } from '$lib/api/client';
+import { listPosts } from '$lib/services/posts';
 import { postResponseToPost } from '$lib/adapters/post';
 import type { Post } from '$lib/types/frontend';
 
-export const load: PageServerLoad = async (event) => {
-  try {
-    const response = await listPosts({ limit: 50 }, event.fetch);
+export const load: PageServerLoad = async () => {
+  const result = await listPosts({ published: true, limit: 50 });
 
-    // Transform each PostResponse to Post
-    const posts: Post[] = response.posts.map((pr) => postResponseToPost(pr));
-
-    // Separate pinned and recent
-    const pinned = posts.filter((p) => p.pinned);
-    const recent = posts.filter((p) => !p.pinned);
-
-    return {
-      pinned,
-      recent
-    };
-  } catch (err) {
-    console.error('Failed to load posts:', err);
-
-    // Return empty arrays on error
+  if (!result.success) {
+    console.error('Failed to load posts:', result.error, result.details);
     return {
       pinned: [] as Post[],
       recent: [] as Post[],
-      error: {
-        message: 'Failed to load posts',
-        status: 500
-      }
+      error: { message: result.error, status: 500 }
     };
   }
+
+  const posts: Post[] = result.data.map((pr) => postResponseToPost(pr));
+  const pinned = posts.filter((p) => p.pinned);
+  const recent = posts.filter((p) => !p.pinned);
+
+  return { pinned, recent };
 };

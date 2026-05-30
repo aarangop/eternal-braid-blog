@@ -108,10 +108,11 @@ export async function listPosts(options: {
 
     return { success: true, data: transformed };
   } catch (error) {
+    console.error('[listPosts] caught error:', error);
     return {
       success: false,
       error: 'Failed to list posts',
-      details: error instanceof Error ? error.message : 'Unknown error'
+      details: error instanceof Error ? error.message : String(error)
     };
   }
 }

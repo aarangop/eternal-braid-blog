@@ -7,33 +7,25 @@
 
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getPost, getPostContent } from '$lib/api/client';
+import { getPostBySlug } from '$lib/services/posts';
+import { getObject } from '$lib/s3';
 import { postResponseToPost } from '$lib/adapters/post';
 import { renderMarkdown } from '$lib/utils/markdown';
 
-export const load: PageServerLoad = async (event) => {
-  const { params, fetch: fetchFn } = event;
-  try {
-    // Fetch post metadata and content in parallel
-    const [postResponse, markdown] = await Promise.all([
-      getPost(params.slug, fetchFn),
-      getPostContent(params.slug, fetchFn)
-    ]);
+export const load: PageServerLoad = async ({ params }) => {
+  const result = await getPostBySlug(params.slug);
 
-    // Transform to frontend format (with markdown for readTime)
-    const post = postResponseToPost(postResponse, markdown);
-
-    // Render markdown to HTML paragraphs
-    const body = await renderMarkdown(markdown);
-
-    return {
-      post: {
-        ...post,
-        body
-      }
-    };
-  } catch (err) {
-    console.error(`Failed to load post ${params.slug}:`, err);
+  if (!result.success) {
     throw error(404, 'Post not found');
   }
+
+  const markdown = await getObject(result.data.s3Key).catch((err) => {
+    console.error(`S3 fetch failed for ${params.slug}:`, err);
+    throw error(500, 'Failed to load post content');
+  });
+
+  const post = postResponseToPost(result.data, markdown);
+  const body = await renderMarkdown(markdown);
+
+  return { post: { ...post, body } };
 };
